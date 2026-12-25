@@ -287,14 +287,35 @@
     "literature_3D_Tc": "1.1019(29) [Baity-Jesi et al. 2013, Phys. Rev. B 88, 224416, arXiv:1310.2910]",
     "literature_4D_Tc": "2.03(3) [Marinari, Parisi, Zuliani 1999, J. Phys. A 32, 7447]"
   },
+  "published_q0_benchmarks": {
+    "3D_bimodal_arXiv_1003_2569": {
+      "theta_0": "0.38(2)",
+      "citation": "R. Alvarez Banos et al. (Janus Collaboration), J. Stat. Mech. (2010) P06026, arXiv:1003.2569, Eq. (19) (citing Belletti et al., J. Stat. Phys. 135, 1121 (2009)) and Section 5 equilibrium q=0 data at T=0.703 (L <= 32, +/-J, PBC)",
+      "tree_level_D_minus_4": -1,
+      "conjecture_D_minus_2_plus_eta_over_2": "0.313(5) (footnote in arXiv:1003.2569)"
+    },
+    "4D_Gaussian_arXiv_1312_7325": {
+      "replicon_alpha_approx": "~1.0",
+      "global_fit_table_I": "1.06(6)",
+      "integral_estimator_table_II": "1.025(9)",
+      "final_conservative": "1.03(2)",
+      "citation": "L. Nicolao, G. Parisi, and F. Ricci-Tersenghi, Phys. Rev. E 89, 032127 (2014), arXiv:1312.7325 (Gaussian couplings, non-equilibrium, helicoidal BC, L=30-70, xi(t) <= L/7, Tc=1.805(10))",
+      "tree_level_D_minus_4": 0,
+      "conjecture_D_minus_2_plus_eta_over_2": "0.883 (Conclusions of arXiv:1312.7325)"
+    }
+  },
   "theta_fss_q0_0p05": {
+    "_note": "Effective finite-size exponents with statistical errors only (disorder-level batch jackknife); r=L/4 and r=L/2 do not yield a single exponent at these small lattices (e.g., 4D L=4->8 has r=1->2 at r=L/4 vs r=2->4 at r=L/2), and 3D L=8->10 vs 10->12 agree within 0.97 sigma (no monotonic trend claimed). Departure from D-4 is consistent with arXiv:1003.2569 and arXiv:1312.7325, not a new finding.",
     "3D_L8_L10_r_L2": {
       "theta": 1.40782,
       "err": 0.32771,
       "G1": 0.024423,
       "G2": 0.017839,
       "T1": 0.68,
-      "T2": 0.71014
+      "T2": 0.71014,
+      "r1": 4,
+      "r2": 5,
+      "error_type": "statistical_only_effective_exponent"
     },
     "3D_L8_L12_r_L2": {
       "theta": 1.12986,
@@ -302,7 +323,10 @@
       "G1": 0.024423,
       "G2": 0.015447,
       "T1": 0.68,
-      "T2": 0.7
+      "T2": 0.7,
+      "r1": 4,
+      "r2": 6,
+      "error_type": "statistical_only_effective_exponent"
     },
     "3D_L10_L12_r_L2": {
       "theta": 0.78966,
@@ -310,7 +334,10 @@
       "G1": 0.017839,
       "G2": 0.015447,
       "T1": 0.71014,
-      "T2": 0.7
+      "T2": 0.7,
+      "r1": 5,
+      "r2": 6,
+      "error_type": "statistical_only_effective_exponent"
     },
     "3D_L8_L12_r_L4": {
       "theta": 0.62037,
@@ -318,7 +345,10 @@
       "G1": 0.193042,
       "G2": 0.15011,
       "T1": 0.68,
-      "T2": 0.7
+      "T2": 0.7,
+      "r1": 2,
+      "r2": 3,
+      "error_type": "statistical_only_effective_exponent"
     },
     "4D_L4_L6_r_L2": {
       "theta": 1.84725,
@@ -326,7 +356,10 @@
       "G1": 0.089883,
       "G2": 0.0425,
       "T1": 1.40847,
-      "T2": 1.42094
+      "T2": 1.42094,
+      "r1": 2,
+      "r2": 3,
+      "error_type": "statistical_only_effective_exponent"
     },
     "4D_L4_L8_r_L2": {
       "theta": 1.76334,
@@ -334,7 +367,10 @@
       "G1": 0.089883,
       "G2": 0.026476,
       "T1": 1.40847,
-      "T2": 1.43144
+      "T2": 1.43144,
+      "r1": 2,
+      "r2": 4,
+      "error_type": "statistical_only_effective_exponent"
     },
     "4D_L6_L8_r_L2": {
       "theta": 1.64507,
@@ -342,7 +378,10 @@
       "G1": 0.0425,
       "G2": 0.026476,
       "T1": 1.42094,
-      "T2": 1.43144
+      "T2": 1.43144,
+      "r1": 3,
+      "r2": 4,
+      "error_type": "statistical_only_effective_exponent"
     },
     "4D_L4_L8_r_L4": {
       "theta": 1.16104,
@@ -350,7 +389,49 @@
       "G1": 0.260168,
       "G2": 0.116345,
       "T1": 1.40847,
+      "T2": 1.43144,
+      "r1": 1,
+      "r2": 2,
+      "error_type": "statistical_only_effective_exponent"
+    }
+  },
+  "theta_diff_eq54_q0_0p05": {
+    "_note": "Difference estimator D(L) = G(L/4) - G(L/2) from arXiv:1003.2569 Eq. (54) at |q|<0.05. Effective exponents with statistical errors only; err_quad assumes zero covariance between G(L/4) and G(L/2) while err_max_bound uses triangle inequality e(L/4)+e(L/2) because only marginal jk_err is stored.",
+    "3D_L8_L12_T0": {
+      "theta": 0.55458,
+      "err_quad": 0.03479,
+      "err_max_bound": 0.04917,
+      "D1": 0.168619,
+      "D2": 0.134663,
+      "T1": 0.68,
+      "T2": 0.7
+    },
+    "3D_L8_L12_T1": {
+      "theta": 0.61015,
+      "err_quad": 0.0247,
+      "err_max_bound": 0.03487,
+      "D1": 0.163457,
+      "D2": 0.127632,
+      "T1": 0.80181,
+      "T2": 0.83205
+    },
+    "4D_L4_L8_T0": {
+      "theta": 0.92207,
+      "err_quad": 0.00834,
+      "err_max_bound": 0.01179,
+      "D1": 0.170286,
+      "D2": 0.089869,
+      "T1": 1.40847,
       "T2": 1.43144
+    },
+    "4D_L4_L8_T1": {
+      "theta": 1.01032,
+      "err_quad": 0.00548,
+      "err_max_bound": 0.00774,
+      "D1": 0.16104,
+      "D2": 0.079946,
+      "T1": 1.59952,
+      "T2": 1.59955
     }
   },
   "what_this_does_not_resolve": [

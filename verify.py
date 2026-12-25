@@ -206,6 +206,23 @@ def fss_pair(data, D, L1, L2, ti, bin_key, bidx, r1, r2):
     return th, eth
 
 
+def diff_pair(data, D, L1, L2, ti, bin_key="q_bins_fine", bidx=0):
+    rr1, rr2 = get_run(data, D, L1), get_run(data, D, L2)
+    b1 = rr1["targets"][ti][bin_key][bidx]
+    b2 = rr2["targets"][ti][bin_key][bidx]
+    d1 = b1["pooled_conn"][L1 // 4] - b1["pooled_conn"][L1 // 2]
+    d2 = b2["pooled_conn"][L2 // 4] - b2["pooled_conn"][L2 // 2]
+    e1_q = math.hypot(b1["jk_err"][L1 // 4], b1["jk_err"][L1 // 2])
+    e2_q = math.hypot(b2["jk_err"][L2 // 4], b2["jk_err"][L2 // 2])
+    e1_m = b1["jk_err"][L1 // 4] + b1["jk_err"][L1 // 2]
+    e2_m = b2["jk_err"][L2 // 4] + b2["jk_err"][L2 // 2]
+    dl = math.log(L2 / L1)
+    th = -math.log(d2 / d1) / dl
+    eth_q = math.hypot(e1_q / d1, e2_q / d2) / dl
+    eth_m = math.hypot(e1_m / d1, e2_m / d2) / dl
+    return th, eth_q, eth_m, d1, d2
+
+
 def main():
     # 1. Data manifest SHA-256 verification
     dm = load_json(os.path.join(DATA, "manifest.json"))
@@ -260,24 +277,47 @@ def main():
     for (D, L), (st, dz14, dz24) in sorted(equil_status.items()):
         print(f"EQUIL D={D} L={L:2d} status={st} drift_Q4_Q1={dz14:.2f}sigma drift_Q4_Q2={dz24:.2f}sigma")
 
-    # 6. Dynamic FSS & Binder summary cross-check against summary.json
+    # 6. Dynamic effective-exponent, Eq. (54) difference-estimator & Binder cross-check against summary.json
     th3_q4, eth3_q4 = fss_pair(fixed, 3, 8, 12, 0, "q_bins_fine", 0, 2, 3)
+    th3_h810, eth3_h810 = fss_pair(fixed, 3, 8, 10, 0, "q_bins_fine", 0, 4, 5)
     th3_h812, eth3_h812 = fss_pair(fixed, 3, 8, 12, 0, "q_bins_fine", 0, 4, 6)
     th3_h1012, eth3_h1012 = fss_pair(fixed, 3, 10, 12, 0, "q_bins_fine", 0, 5, 6)
     th4_q4, eth4_q4 = fss_pair(fixed, 4, 4, 8, 0, "q_bins_fine", 0, 1, 2)
+    th4_h46, eth4_h46 = fss_pair(fixed, 4, 4, 6, 0, "q_bins_fine", 0, 2, 3)
+    th4_h48, eth4_h48 = fss_pair(fixed, 4, 4, 8, 0, "q_bins_fine", 0, 2, 4)
     th4_h68, eth4_h68 = fss_pair(fixed, 4, 6, 8, 0, "q_bins_fine", 0, 3, 4)
+    d3_t0 = diff_pair(fixed, 3, 8, 12, 0)
+    d3_t1 = diff_pair(fixed, 3, 8, 12, 1)
+    d4_t0 = diff_pair(fixed, 4, 4, 8, 0)
+    d4_t1 = diff_pair(fixed, 4, 4, 8, 1)
     c3_last = c3[-1]
     c4_last = c4[-1]
     print(f"BINDER_3D_L10_L12 T_cross={c3_last[0]:.4f} g_cross={c3_last[1]:.4f}")
     print(f"BINDER_4D_L6_L8 T_cross={c4_last[0]:.4f} g_cross={c4_last[1]:.4f}")
-    print(f"FSS_3D_q0 r=L/4(8->12)={th3_q4:.4f}+/-{eth3_q4:.4f} r=L/2(8->12)={th3_h812:.4f}+/-{eth3_h812:.4f} r=L/2(10->12)={th3_h1012:.4f}+/-{eth3_h1012:.4f}")
-    print(f"FSS_4D_q0 r=L/4(4->8)={th4_q4:.4f}+/-{eth4_q4:.4f} r=L/2(6->8)={th4_h68:.4f}+/-{eth4_h68:.4f}")
+    print(f"FSS_EFF_3D_q0(stat) r=L/4(8->12)={th3_q4:.4f}+/-{eth3_q4:.4f} r=L/2(8->10)={th3_h810:.4f}+/-{eth3_h810:.4f} r=L/2(8->12)={th3_h812:.4f}+/-{eth3_h812:.4f} r=L/2(10->12)={th3_h1012:.4f}+/-{eth3_h1012:.4f}")
+    print(f"FSS_EFF_4D_q0(stat) r=L/4(4->8,r1=1)={th4_q4:.4f}+/-{eth4_q4:.4f} r=L/2(4->6)={th4_h46:.4f}+/-{eth4_h46:.4f} r=L/2(4->8)={th4_h48:.4f}+/-{eth4_h48:.4f} r=L/2(6->8)={th4_h68:.4f}+/-{eth4_h68:.4f}")
+    print(f"DIFF_EQ54_3D_8_12(stat) T0={d3_t0[0]:.4f}+/-{d3_t0[1]:.4f}[max={d3_t0[2]:.4f}] T1={d3_t1[0]:.4f}+/-{d3_t1[1]:.4f}[max={d3_t1[2]:.4f}]")
+    print(f"DIFF_EQ54_4D_4_8(stat) T0={d4_t0[0]:.4f}+/-{d4_t0[1]:.4f}[max={d4_t0[2]:.4f}] T1={d4_t1[0]:.4f}+/-{d4_t1[1]:.4f}[max={d4_t1[2]:.4f}]")
 
     summary = load_json(os.path.join(HERE, "summary.json"))
     assert abs(summary["binder_crossings"]["3D_L10_L12"]["T_cross"] - c3_last[0]) < 1e-3
     assert abs(summary["binder_crossings"]["4D_L6_L8"]["T_cross"] - c4_last[0]) < 1e-3
     assert abs(summary["theta_fss_q0_0p05"]["3D_L8_L12_r_L4"]["theta"] - th3_q4) < 1e-3
+    assert abs(summary["theta_fss_q0_0p05"]["4D_L4_L8_r_L4"]["theta"] - th4_q4) < 1e-3
+    assert abs(summary["theta_fss_q0_0p05"]["4D_L4_L8_r_L2"]["theta"] - th4_h48) < 1e-3
     assert abs(summary["theta_fss_q0_0p05"]["4D_L6_L8_r_L2"]["theta"] - th4_h68) < 1e-3
+    for key, vals in (
+        ("3D_L8_L12_T0", d3_t0),
+        ("3D_L8_L12_T1", d3_t1),
+        ("4D_L4_L8_T0", d4_t0),
+        ("4D_L4_L8_T1", d4_t1),
+    ):
+        rec = summary["theta_diff_eq54_q0_0p05"][key]
+        assert abs(rec["theta"] - vals[0]) < 1e-4, f"{key} theta mismatch"
+        assert abs(rec["err_quad"] - vals[1]) < 1e-4, f"{key} err_quad mismatch"
+        assert abs(rec["err_max_bound"] - vals[2]) < 1e-4, f"{key} err_max_bound mismatch"
+        assert abs(rec["D1"] - vals[3]) < 1e-5, f"{key} D1 mismatch"
+        assert abs(rec["D2"] - vals[4]) < 1e-5, f"{key} D2 mismatch"
     print("SUMMARY_CROSSCHECK_OK")
 
     # 7. Fail-closed tamper tests perturbing real observables

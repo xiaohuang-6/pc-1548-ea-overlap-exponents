@@ -12,8 +12,10 @@ EQUIL D=4 L= 6 status=EQUILIBRATED drift_Q4_Q1=0.06sigma drift_Q4_Q2=0.03sigma
 EQUIL D=4 L= 8 status=EQUILIBRATED drift_Q4_Q1=0.09sigma drift_Q4_Q2=0.13sigma
 BINDER_3D_L10_L12 T_cross=1.1198 g_cross=0.7438
 BINDER_4D_L6_L8 T_cross=2.0206 g_cross=0.4550
-FSS_3D_q0 r=L/4(8->12)=0.6204+/-0.0219 r=L/2(8->12)=1.1299+/-0.2051 r=L/2(10->12)=0.7897+/-0.5491
-FSS_4D_q0 r=L/4(4->8)=1.1610+/-0.0044 r=L/2(6->8)=1.6451+/-0.0507
+FSS_EFF_3D_q0(stat) r=L/4(8->12)=0.6204+/-0.0219 r=L/2(8->10)=1.4078+/-0.3277 r=L/2(8->12)=1.1299+/-0.2051 r=L/2(10->12)=0.7897+/-0.5491
+FSS_EFF_4D_q0(stat) r=L/4(4->8,r1=1)=1.1610+/-0.0044 r=L/2(4->6)=1.8472+/-0.0190 r=L/2(4->8)=1.7633+/-0.0190 r=L/2(6->8)=1.6451+/-0.0507
+DIFF_EQ54_3D_8_12(stat) T0=0.5546+/-0.0348[max=0.0492] T1=0.6101+/-0.0247[max=0.0349]
+DIFF_EQ54_4D_4_8(stat) T0=0.9221+/-0.0083[max=0.0118] T1=1.0103+/-0.0055[max=0.0077]
 SUMMARY_CROSSCHECK_OK
 TAMPER_CAUGHT T1_negative_specific_heat: D=3 L=8: negative specific heat at idx 0: -1.765777595 -> -1.775777595
 TAMPER_CAUGHT T2_ground_state_bound: D=3 L=12: energy out of physical range at 0: -1.82
