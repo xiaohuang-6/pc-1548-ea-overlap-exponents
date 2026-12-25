@@ -1,0 +1,277 @@
+{
+  "problem": "PC-001548",
+  "dataset": "original_8_shards_forensic_audit",
+  "bug_location": "solve.cpp lines 380-382 and 390-392",
+  "bug_description": "Inverted Parallel Tempering swap acceptance criterion: delta = (beta_{m+1}-beta_m)*(E2-E1) accepted iff delta <= 0 or u < exp(-delta) instead of delta >= 0 or u < exp(delta).",
+  "n_shards": 8,
+  "nonfinite_floats": 0,
+  "total_shard_elapsed_sec": 8289.622,
+  "runs": [
+    {
+      "D": 3,
+      "L": 8,
+      "n_samples": 8192,
+      "n_T": 16,
+      "n_equil": 1200,
+      "n_prod": 2400,
+      "meas_every": 4,
+      "swap_acc_A_min": 0.80348,
+      "swap_acc_A_max": 0.980968,
+      "swap_acc_B_min": 0.803166,
+      "swap_acc_B_max": 0.980822,
+      "dE_dT_positive": false,
+      "dq2_dT_negative": false,
+      "dE_between_targets": -0.01804384,
+      "dq2_between_targets": 0.03739813,
+      "targets": [
+        {
+          "T": 0.68,
+          "samples_done": 8192,
+          "mean_E_per_spin": -1.70758328,
+          "mean_q2": 0.10476138,
+          "mean_q4": 0.02471123,
+          "binder_g": 0.37419831,
+          "q_EA_peak_est": 0.0625
+        },
+        {
+          "T": 0.8018136951,
+          "samples_done": 8192,
+          "mean_E_per_spin": -1.72562712,
+          "mean_q2": 0.14215951,
+          "mean_q4": 0.04224942,
+          "binder_g": 0.45470497,
+          "q_EA_peak_est": 0.0625
+        }
+      ],
+      "status": "INVALID_INVERTED_PT_SWAP_BUG"
+    },
+    {
+      "D": 3,
+      "L": 10,
+      "n_samples": 4096,
+      "n_T": 20,
+      "n_equil": 1600,
+      "n_prod": 3200,
+      "meas_every": 4,
+      "swap_acc_A_min": 0.802273,
+      "swap_acc_A_max": 0.99124,
+      "swap_acc_B_min": 0.802146,
+      "swap_acc_B_max": 0.99118,
+      "dE_dT_positive": false,
+      "dq2_dT_negative": false,
+      "dE_between_targets": -0.00355333,
+      "dq2_between_targets": 0.01771677,
+      "targets": [
+        {
+          "T": 0.7101362638,
+          "samples_done": 4096,
+          "mean_E_per_spin": -1.72616659,
+          "mean_q2": 0.07866717,
+          "mean_q4": 0.01501937,
+          "binder_g": 0.28651422,
+          "q_EA_peak_est": 0.0625
+        },
+        {
+          "T": 0.844642254,
+          "samples_done": 4096,
+          "mean_E_per_spin": -1.72971992,
+          "mean_q2": 0.09638394,
+          "mean_q4": 0.02153837,
+          "binder_g": 0.34075952,
+          "q_EA_peak_est": 0.0625
+        }
+      ],
+      "status": "INVALID_INVERTED_PT_SWAP_BUG"
+    },
+    {
+      "D": 3,
+      "L": 12,
+      "n_samples": 2048,
+      "n_T": 24,
+      "n_equil": 2000,
+      "n_prod": 4000,
+      "meas_every": 5,
+      "swap_acc_A_min": 0.808029,
+      "swap_acc_A_max": 0.996092,
+      "swap_acc_B_min": 0.808135,
+      "swap_acc_B_max": 0.996027,
+      "dE_dT_positive": true,
+      "dq2_dT_negative": false,
+      "dE_between_targets": 0.00314474,
+      "dq2_between_targets": 0.01201879,
+      "targets": [
+        {
+          "T": 0.7,
+          "samples_done": 2048,
+          "mean_E_per_spin": -1.72369544,
+          "mean_q2": 0.04878283,
+          "mean_q4": 0.00625553,
+          "binder_g": 0.18568196,
+          "q_EA_peak_est": 0.0375
+        },
+        {
+          "T": 0.8320488703,
+          "samples_done": 2048,
+          "mean_E_per_spin": -1.7205507,
+          "mean_q2": 0.06080162,
+          "mean_q4": 0.00936413,
+          "binder_g": 0.23349485,
+          "q_EA_peak_est": 0.0375
+        }
+      ],
+      "status": "INVALID_INVERTED_PT_SWAP_BUG"
+    },
+    {
+      "D": 3,
+      "L": 16,
+      "n_samples": 1024,
+      "n_T": 28,
+      "n_equil": 2500,
+      "n_prod": 5000,
+      "meas_every": 5,
+      "swap_acc_A_min": 0.805872,
+      "swap_acc_A_max": 0.999681,
+      "swap_acc_B_min": 0.807025,
+      "swap_acc_B_max": 0.999659,
+      "dE_dT_positive": true,
+      "dq2_dT_negative": false,
+      "dE_between_targets": 0.00629669,
+      "dq2_between_targets": 0.00433388,
+      "targets": [
+        {
+          "T": 0.72,
+          "samples_done": 1024,
+          "mean_E_per_spin": -1.72758521,
+          "mean_q2": 0.02603668,
+          "mean_q4": 0.00190315,
+          "binder_g": 0.09630755,
+          "q_EA_peak_est": 0.0125
+        },
+        {
+          "T": 0.85375315,
+          "samples_done": 1024,
+          "mean_E_per_spin": -1.72128852,
+          "mean_q2": 0.03037056,
+          "mean_q4": 0.00256187,
+          "binder_g": 0.11125605,
+          "q_EA_peak_est": 0.0125
+        }
+      ],
+      "status": "INVALID_INVERTED_PT_SWAP_BUG"
+    },
+    {
+      "D": 4,
+      "L": 4,
+      "n_samples": 8192,
+      "n_T": 16,
+      "n_equil": 1000,
+      "n_prod": 2000,
+      "meas_every": 4,
+      "swap_acc_A_min": 0.868836,
+      "swap_acc_A_max": 0.971793,
+      "swap_acc_B_min": 0.868777,
+      "swap_acc_B_max": 0.971683,
+      "dE_dT_positive": true,
+      "dq2_dT_negative": true,
+      "dE_between_targets": 0.10679424,
+      "dq2_between_targets": -0.01548211,
+      "targets": [
+        {
+          "T": 1.408469767,
+          "samples_done": 8192,
+          "mean_E_per_spin": -1.86281407,
+          "mean_q2": 0.09215329,
+          "mean_q4": 0.01916597,
+          "binder_g": 0.37155857,
+          "q_EA_peak_est": 0.1375
+        },
+        {
+          "T": 1.599516821,
+          "samples_done": 8192,
+          "mean_E_per_spin": -1.75601983,
+          "mean_q2": 0.07667118,
+          "mean_q4": 0.01296137,
+          "binder_g": 0.39755526,
+          "q_EA_peak_est": 0.1375
+        }
+      ],
+      "status": "INVALID_INVERTED_PT_SWAP_BUG"
+    },
+    {
+      "D": 4,
+      "L": 6,
+      "n_samples": 3072,
+      "n_T": 22,
+      "n_equil": 1500,
+      "n_prod": 3000,
+      "meas_every": 4,
+      "swap_acc_A_min": 0.86274,
+      "swap_acc_A_max": 0.995172,
+      "swap_acc_B_min": 0.862528,
+      "swap_acc_B_max": 0.995155,
+      "dE_dT_positive": true,
+      "dq2_dT_negative": false,
+      "dE_between_targets": 0.00917677,
+      "dq2_between_targets": 0.00654783,
+      "targets": [
+        {
+          "T": 1.420944887,
+          "samples_done": 3072,
+          "mean_E_per_spin": -1.88774092,
+          "mean_q2": 0.04577809,
+          "mean_q4": 0.00477965,
+          "binder_g": 0.35961621,
+          "q_EA_peak_est": 0.0125
+        },
+        {
+          "T": 1.597238695,
+          "samples_done": 3072,
+          "mean_E_per_spin": -1.87856415,
+          "mean_q2": 0.05232592,
+          "mean_q4": 0.00604208,
+          "binder_g": 0.39662597,
+          "q_EA_peak_est": 0.0125
+        }
+      ],
+      "status": "INVALID_INVERTED_PT_SWAP_BUG"
+    },
+    {
+      "D": 4,
+      "L": 8,
+      "n_samples": 1024,
+      "n_T": 28,
+      "n_equil": 2000,
+      "n_prod": 4000,
+      "meas_every": 5,
+      "swap_acc_A_min": 0.873629,
+      "swap_acc_A_max": 0.999855,
+      "swap_acc_B_min": 0.873441,
+      "swap_acc_B_max": 0.999855,
+      "dE_dT_positive": true,
+      "dq2_dT_negative": true,
+      "dE_between_targets": 0.03384485,
+      "dq2_between_targets": -7.4e-06,
+      "targets": [
+        {
+          "T": 1.431439278,
+          "samples_done": 1024,
+          "mean_E_per_spin": -1.88065515,
+          "mean_q2": 0.02408958,
+          "mean_q4": 0.00137837,
+          "binder_g": 0.31238134,
+          "q_EA_peak_est": 0.0125
+        },
+        {
+          "T": 1.599548457,
+          "samples_done": 1024,
+          "mean_E_per_spin": -1.8468103,
+          "mean_q2": 0.02408218,
+          "mean_q4": 0.00138526,
+          "binder_g": 0.30570981,
+          "q_EA_peak_est": 0.0125
+        }
+      ],
+      "status": "INVALID_INVERTED_PT_SWAP_BUG"
+    }
+  ]
+}

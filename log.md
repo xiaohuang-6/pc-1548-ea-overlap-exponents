@@ -1,0 +1,11 @@
+# Audit & Repair Log — PC-1548
+
+1. Audited the original 8 production shards (`total_shard_elapsed_sec = 8289.6 s`, `nonfinite_floats = 0`) against physics invariants rather than format checks alone.
+2. Detected negative specific heat (`dE < 0`) in $D=3, L=8$ ($-0.01804$) and $L=10$ ($-0.00355$), positive $d\langle q^2\rangle/dT$ across all four $D=3$ sizes and $D=4, L=6$, collapsed $\langle q^2\rangle$ ($\approx 0.024\text{–}0.026$ at largest $L$), and abnormal PT swap acceptance rates in $[0.802, 1.000]$.
+3. Audited `solve.cpp` line by line and isolated the 2-line PT swap-sign inversion at lines 380–382 and 390–392 (`delta <= 0 || u < exp(-delta)` instead of `delta >= 0 || u < exp(delta)`).
+4. Verified the bug and minimal 2-line fix via exact $2^{16} = 65{,}536$-state partition-function enumeration on $D=2, L=4$ (original max $|\Delta E| = 0.30722$, $|\Delta\langle q^2\rangle| = 0.50850$; fixed max $|\Delta E| = 0.00108$, $|\Delta\langle q^2\rangle| = 0.00251$).
+5. Implemented `solve_fixed.cpp` using 64-bit bipartite checkerboard multispin coding with exact 53-bit independent `bern64` Bernoulli cascade and branchless SWAR accumulators, plus full $T$-profiles, $q_{\mathrm{link}}$, PT round-trip counts, 5-window equilibration tracking, `NBINS_F = 20` fine binning, and batch-jackknife error bars. Caught and fixed a single-line mask typo in `sweep_msc_D3` (`flip = ~s2`) during `--smoke` before any production run.
+6. Validated `solve_fixed.cpp` via 64-sample exact $D=2, L=4$ enumeration ($\max|\Delta E| = 0.00022$) and scalar-vs-MSC differential checks at $D=3, L=4$ and $D=4, L=4$.
+7. Executed the full 7-configuration production rerun (`total_elapsed_sec = 1236.21 s`, zero stderr, `nonfinite = 0`, `dE_neg = 0` across all 154 temperature pairs).
+8. Audited 5-window equilibration: classified $D=3, L=8,10$ and $D=4, L=4,6,8$ as equilibrated ($|Q_4-Q_1| < 1\sigma$), $D=3, L=12$ as near-equilibrated ($Q_2\text{–}Q_4$ plateaued within $0.74\sigma$), and segregated $D=3, L=16$ as under-equilibrated ($+19.82\sigma$ drift in $\langle q^2\rangle$).
+9. Scrubbed comments/metadata, verified SHA-256 manifests and zero leak hits across all tracked files and decompressed `.gz` archives, built pure-stdlib `verify.py` with 7 fail-closed tamper tests, and confirmed byte-identical `verify.sh` output across two consecutive runs.

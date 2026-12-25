@@ -1,0 +1,362 @@
+{
+  "problem": "PC-001548",
+  "submission_type": "partial_result",
+  "title": "Forensic PT swap-sign bug fix, exact-enumeration validation, and equilibration-audited D=3,4 Edwards-Anderson overlap correlations",
+  "original_bug": {
+    "location": "solve.cpp lines 380-382 and 390-392",
+    "n_shards_invalidated": 8,
+    "neg_cv_configs": [
+      "D=3,L=8",
+      "D=3,L=10"
+    ],
+    "d2l4_orig_max_abs_diff_E": 0.30722,
+    "d2l4_orig_max_abs_diff_q2": 0.5085,
+    "d2l4_fixed_max_abs_diff_E": 0.00108,
+    "d2l4_fixed_max_abs_diff_q2": 0.00251,
+    "d2l4_msc64_max_abs_diff_E": 0.00022
+  },
+  "fixed_runs": [
+    {
+      "D": 3,
+      "L": 8,
+      "n_samples": 8192,
+      "n_T": 16,
+      "n_equil": 25000,
+      "n_prod": 50000,
+      "meas_every": 25,
+      "mean_round_trips_AB": 1143.35,
+      "swap_acc_A_range": [
+        0.5766,
+        0.7953
+      ],
+      "equil_status": "EQUILIBRATED",
+      "drift_q2_Q4_Q1_sigma": 0.01,
+      "drift_q2_Q4_Q2_sigma": 0.27,
+      "T0": 0.68,
+      "E0": -1.765778,
+      "err_E0": 0.000228,
+      "q2_0": 0.506863,
+      "err_q2_0": 0.001588,
+      "q_link_0": 0.679789,
+      "err_q_link_0": 0.000758,
+      "binder_0": 0.87852,
+      "err_binder_0": 0.00131,
+      "q_EA_peak_0": 0.8125,
+      "P_absq_lt_0p05_density": 0.3093,
+      "G_q0_0p05_r_1_to_L2": [
+        0.462046,
+        0.193042,
+        0.063948,
+        0.024423
+      ]
+    },
+    {
+      "D": 3,
+      "L": 10,
+      "n_samples": 4096,
+      "n_T": 20,
+      "n_equil": 25000,
+      "n_prod": 50000,
+      "meas_every": 25,
+      "mean_round_trips_AB": 508.94,
+      "swap_acc_A_range": [
+        0.5337,
+        0.7717
+      ],
+      "equil_status": "EQUILIBRATED",
+      "drift_q2_Q4_Q1_sigma": 0.14,
+      "drift_q2_Q4_Q2_sigma": 0.03,
+      "T0": 0.71014,
+      "E0": -1.766224,
+      "err_E0": 0.000208,
+      "q2_0": 0.463019,
+      "err_q2_0": 0.00189,
+      "q_link_0": 0.667339,
+      "err_q_link_0": 0.000786,
+      "binder_0": 0.87401,
+      "err_binder_0": 0.00175,
+      "q_EA_peak_0": 0.8125,
+      "P_absq_lt_0p05_density": 0.3304,
+      "G_q0_0p05_r_1_to_L2": [
+        0.494047,
+        0.243836,
+        0.110909,
+        0.040385,
+        0.017839
+      ]
+    },
+    {
+      "D": 3,
+      "L": 12,
+      "n_samples": 4096,
+      "n_T": 24,
+      "n_equil": 25000,
+      "n_prod": 50000,
+      "meas_every": 25,
+      "mean_round_trips_AB": 257.23,
+      "swap_acc_A_range": [
+        0.5111,
+        0.7508
+      ],
+      "equil_status": "NEAR_EQUIL_Q2_Q4",
+      "drift_q2_Q4_Q1_sigma": 3.05,
+      "drift_q2_Q4_Q2_sigma": 0.74,
+      "T0": 0.7,
+      "E0": -1.7683,
+      "err_E0": 0.000142,
+      "q2_0": 0.444283,
+      "err_q2_0": 0.002195,
+      "q_link_0": 0.66842,
+      "err_q_link_0": 0.000811,
+      "binder_0": 0.87327,
+      "err_binder_0": 0.00203,
+      "q_EA_peak_0": 0.7875,
+      "P_absq_lt_0p05_density": 0.3721,
+      "G_q0_0p05_r_1_to_L2": [
+        0.516261,
+        0.279809,
+        0.15011,
+        0.072453,
+        0.029339,
+        0.015447
+      ]
+    },
+    {
+      "D": 3,
+      "L": 16,
+      "n_samples": 2048,
+      "n_T": 28,
+      "n_equil": 20000,
+      "n_prod": 40000,
+      "meas_every": 50,
+      "mean_round_trips_AB": 49.1,
+      "swap_acc_A_range": [
+        0.4033,
+        0.6743
+      ],
+      "equil_status": "SEGREGATED_UNDER_EQUIL",
+      "drift_q2_Q4_Q1_sigma": 19.82,
+      "drift_q2_Q4_Q2_sigma": 10.0,
+      "T0": 0.72,
+      "E0": -1.767521,
+      "err_E0": 0.000143,
+      "q2_0": 0.333765,
+      "err_q2_0": 0.003131,
+      "q_link_0": 0.639335,
+      "err_q_link_0": 0.000985,
+      "binder_0": 0.80248,
+      "err_binder_0": 0.00446,
+      "q_EA_peak_0": 0.7625,
+      "P_absq_lt_0p05_density": 0.5941,
+      "G_q0_0p05_r_1_to_L2": [
+        0.543097,
+        0.327332,
+        0.20784,
+        0.130497,
+        0.0773,
+        0.041611,
+        0.020928,
+        0.01404
+      ]
+    },
+    {
+      "D": 4,
+      "L": 4,
+      "n_samples": 8192,
+      "n_T": 16,
+      "n_equil": 20000,
+      "n_prod": 40000,
+      "meas_every": 25,
+      "mean_round_trips_AB": 2411.16,
+      "swap_acc_A_range": [
+        0.7447,
+        0.8014
+      ],
+      "equil_status": "EQUILIBRATED",
+      "drift_q2_Q4_Q1_sigma": 0.1,
+      "drift_q2_Q4_Q2_sigma": 0.03,
+      "T0": 1.40847,
+      "E0": -1.93133,
+      "err_E0": 0.000407,
+      "q2_0": 0.271123,
+      "err_q2_0": 0.001083,
+      "q_link_0": 0.421501,
+      "err_q_link_0": 0.000716,
+      "binder_0": 0.76143,
+      "err_binder_0": 0.00175,
+      "q_EA_peak_0": 0.6375,
+      "P_absq_lt_0p05_density": 0.7,
+      "G_q0_0p05_r_1_to_L2": [
+        0.260168,
+        0.089883
+      ]
+    },
+    {
+      "D": 4,
+      "L": 6,
+      "n_samples": 4096,
+      "n_T": 22,
+      "n_equil": 20000,
+      "n_prod": 40000,
+      "meas_every": 25,
+      "mean_round_trips_AB": 582.09,
+      "swap_acc_A_range": [
+        0.6038,
+        0.6913
+      ],
+      "equil_status": "EQUILIBRATED",
+      "drift_q2_Q4_Q1_sigma": 0.06,
+      "drift_q2_Q4_Q2_sigma": 0.03,
+      "T0": 1.42094,
+      "E0": -1.949396,
+      "err_E0": 0.000268,
+      "q2_0": 0.220875,
+      "err_q2_0": 0.001225,
+      "q_link_0": 0.412568,
+      "err_q_link_0": 0.000685,
+      "binder_0": 0.79981,
+      "err_binder_0": 0.00238,
+      "q_EA_peak_0": 0.5875,
+      "P_absq_lt_0p05_density": 0.6756,
+      "G_q0_0p05_r_1_to_L2": [
+        0.302599,
+        0.09219,
+        0.0425
+      ]
+    },
+    {
+      "D": 4,
+      "L": 8,
+      "n_samples": 2048,
+      "n_T": 28,
+      "n_equil": 15000,
+      "n_prod": 30000,
+      "meas_every": 50,
+      "mean_round_trips_AB": 118.39,
+      "swap_acc_A_range": [
+        0.48,
+        0.5888
+      ],
+      "equil_status": "EQUILIBRATED",
+      "drift_q2_Q4_Q1_sigma": 0.09,
+      "drift_q2_Q4_Q2_sigma": 0.13,
+      "T0": 1.43144,
+      "E0": -1.950991,
+      "err_E0": 0.000153,
+      "q2_0": 0.198458,
+      "err_q2_0": 0.001323,
+      "q_link_0": 0.409433,
+      "err_q_link_0": 0.0006,
+      "binder_0": 0.83081,
+      "err_binder_0": 0.00291,
+      "q_EA_peak_0": 0.5375,
+      "P_absq_lt_0p05_density": 0.633,
+      "G_q0_0p05_r_1_to_L2": [
+        0.322494,
+        0.116345,
+        0.045122,
+        0.026476
+      ]
+    }
+  ],
+  "binder_crossings": {
+    "3D_L8_L10": {
+      "T_cross": 1.0508,
+      "g_cross": 0.7755
+    },
+    "3D_L8_L12": {
+      "T_cross": 1.0734,
+      "g_cross": 0.7664
+    },
+    "3D_L10_L12": {
+      "T_cross": 1.1198,
+      "g_cross": 0.7438
+    },
+    "4D_L4_L6": {
+      "T_cross": 1.9924,
+      "g_cross": 0.4832
+    },
+    "4D_L4_L8": {
+      "T_cross": 2.0084,
+      "g_cross": 0.4722
+    },
+    "4D_L6_L8": {
+      "T_cross": 2.0206,
+      "g_cross": 0.455
+    },
+    "literature_3D_Tc": "1.1019(29) [Baity-Jesi et al. 2013, Phys. Rev. B 88, 224416, arXiv:1310.2910]",
+    "literature_4D_Tc": "2.03(3) [Marinari, Parisi, Zuliani 1999, J. Phys. A 32, 7447]"
+  },
+  "theta_fss_q0_0p05": {
+    "3D_L8_L10_r_L2": {
+      "theta": 1.40782,
+      "err": 0.32771,
+      "G1": 0.024423,
+      "G2": 0.017839,
+      "T1": 0.68,
+      "T2": 0.71014
+    },
+    "3D_L8_L12_r_L2": {
+      "theta": 1.12986,
+      "err": 0.20513,
+      "G1": 0.024423,
+      "G2": 0.015447,
+      "T1": 0.68,
+      "T2": 0.7
+    },
+    "3D_L10_L12_r_L2": {
+      "theta": 0.78966,
+      "err": 0.54905,
+      "G1": 0.017839,
+      "G2": 0.015447,
+      "T1": 0.71014,
+      "T2": 0.7
+    },
+    "3D_L8_L12_r_L4": {
+      "theta": 0.62037,
+      "err": 0.02186,
+      "G1": 0.193042,
+      "G2": 0.15011,
+      "T1": 0.68,
+      "T2": 0.7
+    },
+    "4D_L4_L6_r_L2": {
+      "theta": 1.84725,
+      "err": 0.01904,
+      "G1": 0.089883,
+      "G2": 0.0425,
+      "T1": 1.40847,
+      "T2": 1.42094
+    },
+    "4D_L4_L8_r_L2": {
+      "theta": 1.76334,
+      "err": 0.01903,
+      "G1": 0.089883,
+      "G2": 0.026476,
+      "T1": 1.40847,
+      "T2": 1.43144
+    },
+    "4D_L6_L8_r_L2": {
+      "theta": 1.64507,
+      "err": 0.05075,
+      "G1": 0.0425,
+      "G2": 0.026476,
+      "T1": 1.42094,
+      "T2": 1.43144
+    },
+    "4D_L4_L8_r_L4": {
+      "theta": 1.16104,
+      "err": 0.00442,
+      "G1": 0.260168,
+      "G2": 0.116345,
+      "T1": 1.40847,
+      "T2": 1.43144
+    }
+  },
+  "what_this_does_not_resolve": [
+    "Asymptotic L -> infinity values of theta(q_EA), theta(0 < q < q_EA), and theta(0) below D = 6.",
+    "Control of the periodic-BC global-overlap sum rule sum_r G(r|q) = 0 at large lattices (L >> 16 in 3D, L >> 8 in 4D).",
+    "Equilibrated D = 3, L = 16 data (segregated here due to +19.8 sigma upward q^2 drift between production quarters Q1 and Q4).",
+    "Analytic or rigorous renormalization-group proof of whether theta(q_EA) = D - 2 survives beyond tree level."
+  ]
+}

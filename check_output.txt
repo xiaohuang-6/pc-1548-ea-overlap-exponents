@@ -1,0 +1,25 @@
+DATA_MANIFEST_OK files=5
+SOURCE_PATCH_SIGNATURE_OK orig_inverted=2 fixed_exact=1
+ORIG_AUDIT_OK shards=8 nonfinite=0 neg_cv=[(3, 8), (3, 10)] inverted_dq2_count=5
+EXACT_ENUM_OK orig_max_dE=0.30722 orig_max_dq2=0.50850 fixed_max_dE=0.00108 fixed_max_dq2=0.00251 msc64_max_dE=0.00022
+FIXED_PHYSICS_OK runs=7 nonfinite=0 dE_neg_pairs=0
+EQUIL D=3 L= 8 status=EQUILIBRATED drift_Q4_Q1=0.01sigma drift_Q4_Q2=0.27sigma
+EQUIL D=3 L=10 status=EQUILIBRATED drift_Q4_Q1=0.14sigma drift_Q4_Q2=0.03sigma
+EQUIL D=3 L=12 status=NEAR_EQUIL_Q2_Q4 drift_Q4_Q1=3.05sigma drift_Q4_Q2=0.74sigma
+EQUIL D=3 L=16 status=SEGREGATED_UNDER_EQUIL drift_Q4_Q1=19.82sigma drift_Q4_Q2=10.00sigma
+EQUIL D=4 L= 4 status=EQUILIBRATED drift_Q4_Q1=0.10sigma drift_Q4_Q2=0.03sigma
+EQUIL D=4 L= 6 status=EQUILIBRATED drift_Q4_Q1=0.06sigma drift_Q4_Q2=0.03sigma
+EQUIL D=4 L= 8 status=EQUILIBRATED drift_Q4_Q1=0.09sigma drift_Q4_Q2=0.13sigma
+BINDER_3D_L10_L12 T_cross=1.1198 g_cross=0.7438
+BINDER_4D_L6_L8 T_cross=2.0206 g_cross=0.4550
+FSS_3D_q0 r=L/4(8->12)=0.6204+/-0.0219 r=L/2(8->12)=1.1299+/-0.2051 r=L/2(10->12)=0.7897+/-0.5491
+FSS_4D_q0 r=L/4(4->8)=1.1610+/-0.0044 r=L/2(6->8)=1.6451+/-0.0507
+SUMMARY_CROSSCHECK_OK
+TAMPER_CAUGHT T1_negative_specific_heat: D=3 L=8: negative specific heat at idx 0: -1.765777595 -> -1.775777595
+TAMPER_CAUGHT T2_ground_state_bound: D=3 L=12: energy out of physical range at 0: -1.82
+TAMPER_CAUGHT T3_link_overlap_identity: D=3 L=10 t0: C(1) != mean_q_link
+TAMPER_CAUGHT T4_binder_cauchy_schwarz: D=4 L=6: Cauchy-Schwarz violated at T idx 0: q2=0.2381331583, q4=0.04670740108193286
+TAMPER_CAUGHT T5_pt_swap_inverted: D=4 L=8: unhealthy swap_acc_A[0]=0.96
+TAMPER_CAUGHT T6_equil_drift_hidden: D=3 L=8: unexpected equilibration drift Q4-Q1 = 31.49 sigma
+TAMPER_CAUGHT T7_g_q0_tree_level_sign_flip: D=3 L=12 t0: G(r|q~0) not positive decreasing at r=5: [0.9991489455, 0.5162609241, 0.279808791, 0.1501102847, 0.0724532775, 0.0293386012, 0.05]
+ALL_CHECKS_PASSED tamper_caught=7/7

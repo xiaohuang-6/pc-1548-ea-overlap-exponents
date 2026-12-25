@@ -1,0 +1,25 @@
+{
+  "files": {
+    "exact_validation.json": {
+      "bytes": 4593,
+      "sha256": "c87534b25bc56077da4776265588dad1eb34214cce8bd76dbe84ef24d87d7ad4"
+    },
+    "orig_audit_summary.json": {
+      "bytes": 7534,
+      "sha256": "931370d4b75c594caae29752368d1dd73961cb36aedd5cc07f4147edc9936aca"
+    },
+    "results_fixed.json.gz": {
+      "bytes": 70913,
+      "sha256": "0d594bfc6c1668ecd09815ee4923dae017c012da1d45b091d1e5b0a8ade53e56"
+    },
+    "solve.cpp.gz": {
+      "bytes": 7865,
+      "sha256": "b2ce1c8723931abb031f6173c695a539ee37d2be6def66aa7cd9bb5bef3c11d7"
+    },
+    "solve_fixed.cpp.gz": {
+      "bytes": 13738,
+      "sha256": "4d441ef3c12b7ffb85aae56e79b7e90b55fdff988669e42eab6cba210db025af"
+    }
+  },
+  "problem": "PC-001548"
+}
